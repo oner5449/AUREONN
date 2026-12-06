@@ -1,359 +1,376 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080b14">
-<meta name="description" content="AUREON — Intelligence in Every Beat">
-<title>AUREON — AI Music Experience</title>
+<meta name="description" content="AUREONN — Intelligence in Every Beat">
+<title>AUREONN — AI Music Universe</title>
 <link rel="stylesheet" href="css/style.css">
-
-<style>
-:root {
-  --bg: #080b14;
-  --cyan: #65eaff;
-  --purple: #9b7aff;
-  --white: #f5f7ff;
-  --muted: #9ba6bd;
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  min-height: 100vh;
-  overflow: hidden;
-  color: var(--white);
-  background:
-    radial-gradient(ellipse at 15% 15%, #17264c 0, transparent 42%),
-    radial-gradient(ellipse at 85% 80%, #291748 0, transparent 45%),
-    var(--bg);
-  font-family: Arial, sans-serif;
-}
-
-#particles {
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.particle {
-  position: absolute;
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: #9cefff;
-  opacity: .5;
-  box-shadow: 0 0 12px #65eaff;
-  animation: float 9s infinite ease-in-out;
-}
-
-@keyframes float {
-  0%,100% { transform: translateY(0); opacity: .2; }
-  50% { transform: translateY(-35px); opacity: .8; }
-}
-
-.topbar {
-  position: absolute;
-  top: 0;
-  width: 100%;
-  padding: 28px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.logo {
-  font-size: 20px;
-  font-weight: 900;
-  letter-spacing: 6px;
-  background: linear-gradient(100deg, white, var(--cyan), var(--purple));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.version {
-  color: var(--muted);
-  font-size: 10px;
-  letter-spacing: 2px;
-}
-
-.lockscreen {
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 100px 22px 55px;
-  text-align: center;
-  position: relative;
-  z-index: 1;
-}
-
-.orb-wrap {
-  width: 220px;
-  height: 220px;
-  position: relative;
-  display: grid;
-  place-items: center;
-  margin-bottom: 42px;
-}
-
-.orb {
-  width: 145px;
-  height: 145px;
-  border-radius: 50%;
-  position: relative;
-  background:
-    radial-gradient(circle at 32% 25%,
-      #ffffff 0,
-      #a6f5ff 8%,
-      #54bde9 24%,
-      #7559d8 58%,
-      #171a43 85%);
-  box-shadow:
-    inset -15px -18px 35px #080b24,
-    inset 8px 8px 22px rgba(255,255,255,.8),
-    0 0 35px rgba(89,215,255,.45),
-    0 0 95px rgba(126,92,255,.3);
-  animation: orbPulse 4s ease-in-out infinite;
-}
-
-.orb::before {
-  content: "";
-  position: absolute;
-  inset: -12px;
-  border-radius: 50%;
-  border: 1px solid rgba(128,226,255,.35);
-  animation: rotate 12s linear infinite;
-}
-
-.orb::after {
-  content: "";
-  position: absolute;
-  inset: -25px;
-  border-radius: 50%;
-  border: 1px solid rgba(168,132,255,.25);
-  animation: rotate 18s linear infinite reverse;
-}
-
-@keyframes orbPulse {
-  0%,100% { transform: scale(.96); filter: brightness(.9); }
-  50% { transform: scale(1.06); filter: brightness(1.2); }
-}
-
-@keyframes rotate {
-  to { transform: rotate(360deg); }
-}
-
-.eyebrow {
-  color: var(--cyan);
-  font-size: 10px;
-  letter-spacing: 5px;
-  margin-bottom: 16px;
-}
-
-.heading {
-  font-size: clamp(34px, 9vw, 56px);
-  letter-spacing: 7px;
-  font-weight: 800;
-  margin-bottom: 12px;
-  text-shadow: 0 0 30px rgba(101,234,255,.2);
-}
-
-.subtitle {
-  color: var(--muted);
-  font-size: 13px;
-  letter-spacing: 1px;
-  line-height: 1.8;
-  max-width: 310px;
-}
-
-.enter-btn {
-  margin-top: 38px;
-  min-width: 220px;
-  padding: 17px 28px;
-  color: #07101c;
-  border: 0;
-  border-radius: 50px;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 2px;
-  background: linear-gradient(110deg, #a7f4ff, #8e9dff, #c1a4ff);
-  box-shadow:
-    0 0 25px rgba(101,234,255,.25),
-    inset 0 1px 2px white;
-  cursor: pointer;
-  transition: .3s ease;
-}
-
-.enter-btn:active {
-  transform: scale(.96);
-}
-
-.enter-btn:hover {
-  box-shadow: 0 0 45px rgba(101,234,255,.5);
-  transform: translateY(-2px);
-}
-
-.footer {
-  position: absolute;
-  bottom: 25px;
-  color: #69758d;
-  font-size: 9px;
-  letter-spacing: 3px;
-}
-
-.home {
-  display: none;
-  position: relative;
-  z-index: 2;
-  min-height: 100svh;
-  padding: 110px 22px 40px;
-  text-align: center;
-}
-
-.home.show {
-  display: block;
-  animation: appear .8s ease both;
-}
-
-.lockscreen.hide {
-  display: none;
-}
-
-@keyframes appear {
-  from { opacity: 0; transform: translateY(18px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.glass-card {
-  max-width: 520px;
-  margin: 35px auto;
-  padding: 28px;
-  border-radius: 25px;
-  background: rgba(255,255,255,.07);
-  border: 1px solid rgba(255,255,255,.14);
-  backdrop-filter: blur(25px);
-  -webkit-backdrop-filter: blur(25px);
-  box-shadow: 0 20px 70px rgba(0,0,0,.25);
-}
-
-.glass-card h2 {
-  font-size: 22px;
-  margin-bottom: 12px;
-}
-
-.glass-card p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.8;
-}
-
-.status {
-  display: inline-block;
-  color: var(--cyan);
-  font-size: 10px;
-  letter-spacing: 2px;
-  margin-bottom: 15px;
-}
-
-@media(max-height: 650px) {
-  .orb-wrap {
-    transform: scale(.75);
-    margin: -5px 0 5px;
-  }
-  .enter-btn { margin-top: 22px; }
-}
-
-@media(prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-  }
-}
-</style>
 </head>
-
 <body>
 
 <div id="particles"></div>
 
 <header class="topbar">
-  <div class="logo">AUREON</div>
-  <div class="version">AI MUSIC EXPERIENCE · V1</div>
+  <div class="logo">AUREONN<span>.</span></div>
+  <div class="version">INTELLIGENCE IN EVERY BEAT</div>
 </header>
 
-<main>
-  <section class="lockscreen" id="lockscreen">
+<section class="lockscreen" id="lockscreen">
+  <div class="orb-wrap"><div class="orb"></div></div>
+  <div class="eyebrow">INTELLIGENCE IN EVERY BEAT</div>
+  <h1 class="heading">AUREONN</h1>
+  <p class="subtitle">Your intelligent companion.<br>Your music. Your universe.</p>
+  <button class="primary-btn enter-btn" id="enterBtn">ENTER EXPERIENCE</button>
+  <div class="footer">A NEW DIMENSION OF MUSIC</div>
+</section>
 
-    <div class="orb-wrap">
-      <div class="orb"></div>
+<section class="login-screen" id="loginScreen">
+  <div class="login-card glass">
+    <div class="mini-orb"></div>
+    <div class="eyebrow">SECURE ACCESS</div>
+    <h1>Welcome Back</h1>
+    <p class="muted">Masuk untuk membuka universe AUREONN.</p>
+    <form id="loginForm">
+      <label for="password">ACCESS PASSWORD</label>
+      <input id="password" type="password" autocomplete="current-password"
+        placeholder="Masukkan password akses" required>
+      <button class="primary-btn" id="loginBtn" type="submit">AUTHENTICATE</button>
+    </form>
+    <p class="feedback" id="loginFeedback" aria-live="polite"></p>
+    <button class="text-btn" id="backBtn" type="button">Kembali</button>
+  </div>
+</section>
+
+<div class="app-shell" id="appShell">
+  <aside class="sidebar">
+    <div class="side-brand">AUREONN<span>.</span></div>
+    <div class="side-label">WORKSPACE</div>
+    <nav class="side-nav">
+      <button class="nav-btn active" data-page="home">⌂ <span>Home</span></button>
+      <button class="nav-btn" data-page="ai">✧ <span>AUREONN AI</span></button>
+      <button class="nav-btn" data-page="discover">⌕ <span>Discover</span></button>
+      <button class="nav-btn" data-page="library">▤ <span>My Library</span></button>
+      <button class="nav-btn" data-page="player">♫ <span>Music Player</span></button>
+      <button class="nav-btn" data-page="studio">◈ <span>Audio Studio</span></button>
+    </nav>
+    <div class="sidebar-bottom">
+      <button class="nav-btn" data-page="settings">⚙ <span>Settings</span></button>
+      <div class="server-indicator"><i></i><span id="serverStatus">Checking server...</span></div>
+    </div>
+  </aside>
+
+  <main class="main-area">
+    <div class="mobile-header">
+      <span>AUREONN<span class="cyan">.</span></span>
+      <span class="online-dot">● SECURE SESSION</span>
     </div>
 
-    <div class="eyebrow">INTELLIGENCE IN EVERY BEAT</div>
+    <section class="page active" id="page-home">
+      <div class="welcome-row">
+        <div>
+          <div class="eyebrow">YOUR PERSONAL MUSIC UNIVERSE</div>
+          <h1>Welcome to <span class="gradient-text">AUREONN</span></h1>
+          <p class="muted">An intelligent space for your music experience.</p>
+        </div>
+        <div class="session-pill"><i></i> SESSION ACTIVE</div>
+      </div>
 
-    <h1 class="heading">AUREON</h1>
+      <div class="hero-card glass">
+        <div class="hero-copy">
+          <div class="eyebrow">AUREONN INTELLIGENCE</div>
+          <h2>Feel the sound.<br><span class="gradient-text">Explore beyond.</span></h2>
+          <p>Temukan ide, suasana, dan pengalaman musik bersama AI.</p>
+          <button class="primary-btn" data-goto="ai">Explore AI <span>→</span></button>
+        </div>
+        <div class="hero-core">
+          <div class="core-ring ring-one"></div>
+          <div class="core-ring ring-two"></div>
+          <div class="core-orb"><div></div></div>
+          <span class="core-caption">AI CORE</span>
+        </div>
+      </div>
 
-    <p class="subtitle">
-      Your intelligent companion.<br>
-      Your music. Your universe.
-    </p>
+      <div class="section-heading">
+        <div><span class="eyebrow">YOUR WORKSPACE</span><h2>Explore AUREONN</h2></div>
+      </div>
+      <div class="feature-grid">
+        <button class="feature-card glass" data-goto="ai">
+          <span class="feature-icon">✧</span><strong>AI Companion</strong>
+          <span class="muted">Talk with your music intelligence</span><b>Explore →</b>
+        </button>
+        <button class="feature-card glass" data-goto="discover">
+          <span class="feature-icon">⌕</span><strong>Discover</strong>
+          <span class="muted">Explore your next sound</span><b>Explore →</b>
+        </button>
+        <button class="feature-card glass" data-goto="library">
+          <span class="feature-icon">▤</span><strong>My Library</strong>
+          <span class="muted">Your personal music space</span><b>Explore →</b>
+        </button>
+      </div>
+    </section>
 
-    <button class="enter-btn" id="enterBtn">
-      ENTER EXPERIENCE
-    </button>
+    <section class="page" id="page-ai">
+      <div class="page-heading">
+        <div class="eyebrow">INTELLIGENT MUSIC COMPANION</div>
+        <h1>AUREONN <span class="gradient-text">AI</span></h1>
+        <p class="muted">Teman eksplorasi musik dan percakapan cerdas.</p>
+      </div>
+      <div class="chat-panel glass">
+        <div class="chat-top">
+          <div class="chat-avatar">✧</div>
+          <div><strong>AUREONN Intelligence</strong><small>AI assistant · OpenRouter</small></div>
+          <span class="active-label">● READY</span>
+        </div>
+        <div class="chat-messages" id="chatMessages" aria-live="polite">
+          <div class="message assistant">
+            <span class="message-name">AUREONN AI</span>
+            Halo! Saya siap menemani eksplorasi musik dan menjawab pertanyaanmu. Ada yang ingin kamu bahas?
+          </div>
+        </div>
+        <form class="chat-form" id="chatForm">
+          <input id="chatInput" type="text" maxlength="4000"
+            placeholder="Tulis pesan untuk AUREONN AI..." autocomplete="off" required>
+          <button type="submit" id="sendBtn" aria-label="Kirim pesan">↑</button>
+        </form>
+        <p class="chat-note">AI dapat membuat kesalahan. Periksa informasi penting.</p>
+      </div>
+    </section>
 
-    <div class="footer">
-      A NEW DIMENSION OF MUSIC
-    </div>
+    <section class="page" id="page-discover">
+      <div class="page-heading"><div class="eyebrow">FIND YOUR NEXT SOUND</div><h1>Discover</h1>
+      <p class="muted">Ruang eksplorasi musik AUREONN.</p></div>
+      <div class="placeholder-card glass">
+        <div class="placeholder-icon">⌕</div><h2>Music Discovery</h2>
+        <p>Modul pencarian musik akan dihubungkan pada tahap integrasi berikutnya.</p>
+        <span class="coming-label">MODULE IN DEVELOPMENT</span>
+      </div>
+    </section>
 
-  </section>
+    <section class="page" id="page-library">
+      <div class="page-heading"><div class="eyebrow">YOUR PERSONAL COLLECTION</div><h1>My Library</h1>
+      <p class="muted">Semua koleksi musikmu dalam satu ruang.</p></div>
+      <div class="placeholder-card glass">
+        <div class="placeholder-icon">▤</div><h2>Your Music Library</h2>
+        <p>Playlist, favorit, riwayat, dan koleksi akan tersedia setelah modul library terhubung.</p>
+        <span class="coming-label">MODULE IN DEVELOPMENT</span>
+      </div>
+    </section>
 
-  <section class="home" id="home">
+    <section class="page" id="page-player">
+      <div class="page-heading"><div class="eyebrow">YOUR SOUND EXPERIENCE</div><h1>Music Player</h1>
+      <p class="muted">Ruang pemutaran musik AUREONN.</p></div>
+      <div class="placeholder-card glass">
+        <div class="placeholder-icon">♫</div><h2>Immersive Player</h2>
+        <p>Mesin playback, visualizer, dan queue akan diintegrasikan pada tahap berikutnya.</p>
+        <span class="coming-label">PLAYBACK ENGINE PENDING</span>
+      </div>
+    </section>
 
-    <div class="eyebrow">WELCOME TO YOUR UNIVERSE</div>
+    <section class="page" id="page-studio">
+      <div class="page-heading"><div class="eyebrow">CREATIVE SOUND SPACE</div><h1>Audio Studio</h1>
+      <p class="muted">Ruang kreativitas audio AUREONN.</p></div>
+      <div class="placeholder-card glass">
+        <div class="placeholder-icon">◈</div><h2>Audio Studio</h2>
+        <p>Modul studio audio akan dibangun setelah fondasi aplikasi selesai.</p>
+        <span class="coming-label">MODULE IN DEVELOPMENT</span>
+      </div>
+    </section>
 
-    <h1 class="heading">AUREON</h1>
+    <section class="page" id="page-settings">
+      <div class="page-heading"><div class="eyebrow">PREFERENCES & SECURITY</div><h1>Settings</h1>
+      <p class="muted">Pengaturan sesi dan koneksi AUREONN.</p></div>
+      <div class="settings-card glass">
+        <div><strong>Server connection</strong><span id="settingsServer">Checking...</span></div>
+        <div><strong>AI provider</strong><span>OpenRouter · Server-side key</span></div>
+        <div><strong>Session</strong><span>JWT protected</span></div>
+        <button class="logout-btn" id="logoutBtn">Sign out</button>
+      </div>
+    </section>
+  </main>
 
-    <div class="glass-card">
-      <span class="status">● VISUAL INTERFACE READY</span>
-      <h2>Your AI companion awaits.</h2>
-      <p>
-        Fondasi tampilan AUREON berhasil dibuka.
-        Mesin AI, pencarian musik, dan pemutar musik
-        akan diintegrasikan pada tahap berikutnya.
-      </p>
-    </div>
-
-  </section>
-</main>
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-page="home"><span>⌂</span><small>Home</small></button>
+    <button class="nav-btn" data-page="ai"><span>✧</span><small>AI</small></button>
+    <button class="nav-btn" data-page="discover"><span>⌕</span><small>Discover</small></button>
+    <button class="nav-btn" data-page="library"><span>▤</span><small>Library</small></button>
+    <button class="nav-btn" data-page="player"><span>♫</span><small>Player</small></button>
+  </nav>
+</div>
 
 <script>
-const particles = document.getElementById("particles");
+/* Ganti URL ini jika alamat tunnel Pinggy berubah. */
+const API_BASE = "https://vqitw-103-129-175-148.run.pinggy-free.link";
+const $ = id => document.getElementById(id);
+let token = sessionStorage.getItem("aureonn_session") || "";
+let chatHistory = [];
 
-for (let i = 0; i < 35; i++) {
+const particles = $("particles");
+for (let i = 0; i < 30; i++) {
   const dot = document.createElement("span");
   dot.className = "particle";
   dot.style.left = Math.random() * 100 + "%";
   dot.style.top = Math.random() * 100 + "%";
   dot.style.animationDelay = Math.random() * 8 + "s";
-  dot.style.animationDuration = (6 + Math.random() * 8) + "s";
   particles.appendChild(dot);
 }
 
-document.getElementById("enterBtn").addEventListener("click", () => {
-  document.getElementById("lockscreen").classList.add("hide");
-  document.getElementById("home").classList.add("show");
-});
-</script>
+function showLogin() {
+  $("lockscreen").classList.add("hide");
+  $("loginScreen").classList.add("show");
+}
+function showApp() {
+  $("lockscreen").classList.add("hide");
+  $("loginScreen").classList.remove("show");
+  $("appShell").classList.add("show");
+  document.body.classList.add("app-open");
+  checkServer();
+  showPage("home");
+}
+function showPage(name) {
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  const page = $("page-" + name);
+  if (page) page.classList.add("active");
+  document.querySelectorAll("[data-page]").forEach(b =>
+    b.classList.toggle("active", b.dataset.page === name)
+  );
+}
+async function api(path, options = {}) {
+  const headers = {
+    "Content-Type": "application/json",
+    "X-Pinggy-No-Screen": "1",
+    ...(options.headers || {})
+  };
+  return fetch(API_BASE + path, {...options, headers});
+}
 
+$("enterBtn").addEventListener("click", showLogin);
+$("backBtn").addEventListener("click", () => {
+  $("loginScreen").classList.remove("show");
+  $("lockscreen").classList.remove("hide");
+});
+
+$("loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const button = $("loginBtn");
+  const feedback = $("loginFeedback");
+  button.disabled = true;
+  button.textContent = "AUTHENTICATING...";
+  feedback.textContent = "";
+  try {
+    const response = await api("/auth/login", {
+      method: "POST",
+      body: JSON.stringify({password: $("password").value})
+    });
+    const data = await response.json();
+    if (!response.ok || !data.token) throw new Error(data.error || "Login gagal.");
+    token = data.token;
+    sessionStorage.setItem("aureonn_session", token);
+    $("password").value = "";
+    showApp();
+  } catch (error) {
+    feedback.textContent = error.message === "Failed to fetch"
+      ? "Server tidak terjangkau. Periksa apakah server dan tunnel aktif."
+      : error.message;
+  } finally {
+    button.disabled = false;
+    button.textContent = "AUTHENTICATE";
+  }
+});
+
+document.querySelectorAll("[data-page]").forEach(button =>
+  button.addEventListener("click", () => showPage(button.dataset.page))
+);
+document.querySelectorAll("[data-goto]").forEach(button =>
+  button.addEventListener("click", () => showPage(button.dataset.goto))
+);
+
+function addMessage(role, content) {
+  const item = document.createElement("div");
+  item.className = "message " + role;
+  const name = document.createElement("span");
+  name.className = "message-name";
+  name.textContent = role === "user" ? "YOU" : "AUREONN AI";
+  const text = document.createElement("div");
+  text.textContent = content;
+  item.append(name, text);
+  $("chatMessages").appendChild(item);
+  $("chatMessages").scrollTop = $("chatMessages").scrollHeight;
+  return item;
+}
+
+$("chatForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const input = $("chatInput");
+  const send = $("sendBtn");
+  const message = input.value.trim();
+  if (!message || !token) return;
+  input.value = "";
+  addMessage("user", message);
+  chatHistory.push({role:"user", content:message});
+  send.disabled = true;
+  const loading = addMessage("assistant", "AUREONN sedang berpikir...");
+  try {
+    const response = await api("/chat", {
+      method: "POST",
+      headers: {Authorization: "Bearer " + token},
+      body: JSON.stringify({messages:chatHistory.slice(-30)})
+    });
+    const data = await response.json();
+    if (response.status === 401) {
+      sessionStorage.removeItem("aureonn_session");
+      token = "";
+      throw new Error("Sesi berakhir. Silakan login kembali.");
+    }
+    if (!response.ok) throw new Error(data.error || "AI belum dapat merespons.");
+    const answer = data.choices?.[0]?.message?.content;
+    if (!answer) throw new Error("Respons AI kosong.");
+    const content = typeof answer === "string" ? answer :
+      answer.map(part => part.text || "").join("");
+    loading.lastChild.textContent = content;
+    chatHistory.push({role:"assistant", content});
+  } catch (error) {
+    loading.lastChild.textContent = error.message;
+    if (!token) {
+      setTimeout(() => {
+        $("appShell").classList.remove("show");
+        document.body.classList.remove("app-open");
+        $("lockscreen").classList.remove("hide");
+      }, 1200);
+    }
+  } finally {
+    send.disabled = false;
+    input.focus();
+  }
+});
+
+async function checkServer() {
+  $("serverStatus").textContent = "Checking server...";
+  $("settingsServer").textContent = "Checking...";
+  try {
+    const response = await api("/health");
+    const data = await response.json();
+    if (!response.ok || !data.ok) throw new Error("Offline");
+    $("serverStatus").textContent = "Server online";
+    $("settingsServer").textContent = "Connected · Online";
+  } catch {
+    $("serverStatus").textContent = "Server unavailable";
+    $("settingsServer").textContent = "Unavailable · Check tunnel";
+  }
+}
+
+$("logoutBtn").addEventListener("click", () => {
+  token = "";
+  chatHistory = [];
+  sessionStorage.removeItem("aureonn_session");
+  $("appShell").classList.remove("show");
+  document.body.classList.remove("app-open");
+  $("lockscreen").classList.remove("hide");
+  $("chatMessages").innerHTML = "";
+});
+
+if (token) showApp();
+</script>
 </body>
 </html>
