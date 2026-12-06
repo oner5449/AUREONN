@@ -2,20 +2,358 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080B14">
-  <meta name="description" content="AUREON — Intelligence in Every Beat">
-  <title>AUREON — AI Music Experience</title>
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b14">
+<meta name="description" content="AUREON — Intelligence in Every Beat">
+<title>AUREON — AI Music Experience</title>
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+:root {
+  --bg: #080b14;
+  --cyan: #65eaff;
+  --purple: #9b7aff;
+  --white: #f5f7ff;
+  --muted: #9ba6bd;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  overflow: hidden;
+  color: var(--white);
+  background:
+    radial-gradient(ellipse at 15% 15%, #17264c 0, transparent 42%),
+    radial-gradient(ellipse at 85% 80%, #291748 0, transparent 45%),
+    var(--bg);
+  font-family: Arial, sans-serif;
+}
+
+#particles {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #9cefff;
+  opacity: .5;
+  box-shadow: 0 0 12px #65eaff;
+  animation: float 9s infinite ease-in-out;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); opacity: .2; }
+  50% { transform: translateY(-35px); opacity: .8; }
+}
+
+.topbar {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  padding: 28px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 6px;
+  background: linear-gradient(100deg, white, var(--cyan), var(--purple));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.version {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.lockscreen {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 22px 55px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.orb-wrap {
+  width: 220px;
+  height: 220px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin-bottom: 42px;
+}
+
+.orb {
+  width: 145px;
+  height: 145px;
+  border-radius: 50%;
+  position: relative;
+  background:
+    radial-gradient(circle at 32% 25%,
+      #ffffff 0,
+      #a6f5ff 8%,
+      #54bde9 24%,
+      #7559d8 58%,
+      #171a43 85%);
+  box-shadow:
+    inset -15px -18px 35px #080b24,
+    inset 8px 8px 22px rgba(255,255,255,.8),
+    0 0 35px rgba(89,215,255,.45),
+    0 0 95px rgba(126,92,255,.3);
+  animation: orbPulse 4s ease-in-out infinite;
+}
+
+.orb::before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  border: 1px solid rgba(128,226,255,.35);
+  animation: rotate 12s linear infinite;
+}
+
+.orb::after {
+  content: "";
+  position: absolute;
+  inset: -25px;
+  border-radius: 50%;
+  border: 1px solid rgba(168,132,255,.25);
+  animation: rotate 18s linear infinite reverse;
+}
+
+@keyframes orbPulse {
+  0%,100% { transform: scale(.96); filter: brightness(.9); }
+  50% { transform: scale(1.06); filter: brightness(1.2); }
+}
+
+@keyframes rotate {
+  to { transform: rotate(360deg); }
+}
+
+.eyebrow {
+  color: var(--cyan);
+  font-size: 10px;
+  letter-spacing: 5px;
+  margin-bottom: 16px;
+}
+
+.heading {
+  font-size: clamp(34px, 9vw, 56px);
+  letter-spacing: 7px;
+  font-weight: 800;
+  margin-bottom: 12px;
+  text-shadow: 0 0 30px rgba(101,234,255,.2);
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 1px;
+  line-height: 1.8;
+  max-width: 310px;
+}
+
+.enter-btn {
+  margin-top: 38px;
+  min-width: 220px;
+  padding: 17px 28px;
+  color: #07101c;
+  border: 0;
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  background: linear-gradient(110deg, #a7f4ff, #8e9dff, #c1a4ff);
+  box-shadow:
+    0 0 25px rgba(101,234,255,.25),
+    inset 0 1px 2px white;
+  cursor: pointer;
+  transition: .3s ease;
+}
+
+.enter-btn:active {
+  transform: scale(.96);
+}
+
+.enter-btn:hover {
+  box-shadow: 0 0 45px rgba(101,234,255,.5);
+  transform: translateY(-2px);
+}
+
+.footer {
+  position: absolute;
+  bottom: 25px;
+  color: #69758d;
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+.home {
+  display: none;
+  position: relative;
+  z-index: 2;
+  min-height: 100svh;
+  padding: 110px 22px 40px;
+  text-align: center;
+}
+
+.home.show {
+  display: block;
+  animation: appear .8s ease both;
+}
+
+.lockscreen.hide {
+  display: none;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.glass-card {
+  max-width: 520px;
+  margin: 35px auto;
+  padding: 28px;
+  border-radius: 25px;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.14);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  box-shadow: 0 20px 70px rgba(0,0,0,.25);
+}
+
+.glass-card h2 {
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+.glass-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.status {
+  display: inline-block;
+  color: var(--cyan);
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+@media(max-height: 650px) {
+  .orb-wrap {
+    transform: scale(.75);
+    margin: -5px 0 5px;
+  }
+  .enter-btn { margin-top: 22px; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
 </head>
+
 <body>
-  <div id="app">
-    <main id="boot-screen">
-      <div class="brand">AUREON</div>
-      <p>INTELLIGENCE IN EVERY BEAT</p>
-      <span>Initializing experience...</span>
-    </main>
-  </div>
+
+<div id="particles"></div>
+
+<header class="topbar">
+  <div class="logo">AUREON</div>
+  <div class="version">AI MUSIC EXPERIENCE · V1</div>
+</header>
+
+<main>
+  <section class="lockscreen" id="lockscreen">
+
+    <div class="orb-wrap">
+      <div class="orb"></div>
+    </div>
+
+    <div class="eyebrow">INTELLIGENCE IN EVERY BEAT</div>
+
+    <h1 class="heading">AUREON</h1>
+
+    <p class="subtitle">
+      Your intelligent companion.<br>
+      Your music. Your universe.
+    </p>
+
+    <button class="enter-btn" id="enterBtn">
+      ENTER EXPERIENCE
+    </button>
+
+    <div class="footer">
+      A NEW DIMENSION OF MUSIC
+    </div>
+
+  </section>
+
+  <section class="home" id="home">
+
+    <div class="eyebrow">WELCOME TO YOUR UNIVERSE</div>
+
+    <h1 class="heading">AUREON</h1>
+
+    <div class="glass-card">
+      <span class="status">● VISUAL INTERFACE READY</span>
+      <h2>Your AI companion awaits.</h2>
+      <p>
+        Fondasi tampilan AUREON berhasil dibuka.
+        Mesin AI, pencarian musik, dan pemutar musik
+        akan diintegrasikan pada tahap berikutnya.
+      </p>
+    </div>
+
+  </section>
+</main>
+
+<script>
+const particles = document.getElementById("particles");
+
+for (let i = 0; i < 35; i++) {
+  const dot = document.createElement("span");
+  dot.className = "particle";
+  dot.style.left = Math.random() * 100 + "%";
+  dot.style.top = Math.random() * 100 + "%";
+  dot.style.animationDelay = Math.random() * 8 + "s";
+  dot.style.animationDuration = (6 + Math.random() * 8) + "s";
+  particles.appendChild(dot);
+}
+
+document.getElementById("enterBtn").addEventListener("click", () => {
+  document.getElementById("lockscreen").classList.add("hide");
+  document.getElementById("home").classList.add("show");
+});
+</script>
+
 </body>
 </html>
