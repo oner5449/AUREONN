@@ -50,7 +50,6 @@
     <button type="button" id="authModeBtn" class="primary-btn" style="margin-top:12px">
       Belum punya akun? Daftar
     </button>
-    <p class="feedback" id="loginFeedback" aria-live="polite"></p>
     <button class="text-btn" id="backBtn" type="button">Kembali</button>
   </div>
 </section>
@@ -229,6 +228,8 @@ for (let i = 0; i < 30; i++) {
 }
 
 function showLogin() {
+  $("appShell").classList.remove("show");
+  document.body.classList.remove("app-open");
   $("lockscreen").classList.add("hide");
   $("loginScreen").classList.add("show");
 }
@@ -241,12 +242,15 @@ function showApp() {
   showPage("home");
 }
 function showPage(name) {
-  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
   const page = $("page-" + name);
-  if (page) page.classList.add("active");
+  if (!page || !page.classList.contains("page")) return false;
+
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  page.classList.add("active");
   document.querySelectorAll("[data-page]").forEach(b =>
     b.classList.toggle("active", b.dataset.page === name)
   );
+  return true;
 }
 async function api(path, options = {}) {
   const headers = {
@@ -320,6 +324,12 @@ document.querySelectorAll("[data-goto]").forEach(button =>
   button.addEventListener("click", () => showPage(button.dataset.goto))
 );
 
+function resetChat() {
+  chatHistory = [];
+  $("chatMessages").innerHTML =
+    '<div class="message assistant"><span class="message-name">AUREONN AI</span><div>Halo! Saya siap menemani eksplorasi musik dan menjawab pertanyaanmu. Ada yang ingin kamu bahas?</div></div>';
+}
+
 function addMessage(role, content) {
   const item = document.createElement("div");
   item.className = "message " + role;
@@ -367,11 +377,7 @@ $("chatForm").addEventListener("submit", async e => {
   } catch (error) {
     loading.lastChild.textContent = error.message;
     if (!token) {
-      setTimeout(() => {
-        $("appShell").classList.remove("show");
-        document.body.classList.remove("app-open");
-        $("lockscreen").classList.remove("hide");
-      }, 1200);
+      setTimeout(() => showLogin(), 1200);
     }
   } finally {
     send.disabled = false;
@@ -390,21 +396,60 @@ async function checkServer() {
     $("settingsServer").textContent = "Connected · Online";
   } catch {
     $("serverStatus").textContent = "Server unavailable";
-    $("settingsServer").textContent = "Unavailable · Check tunnel";
+    $("settingsServer").textContent = "Unavailable · Check connection";
   }
 }
 
 $("logoutBtn").addEventListener("click", () => {
   token = "";
-  chatHistory = [];
   sessionStorage.removeItem("aureonn_session");
+  resetChat();
+
+  $("loginForm").reset();
+  authMode = "login";
+  $("nameGroup").style.display = "none";
+  $("authName").required = false;
+  $("password").autocomplete = "current-password";
+  $("loginBtn").textContent = "SIGN IN";
+  $("authModeBtn").textContent = "Belum punya akun? Daftar";
+  $("loginFeedback").textContent = "";
+
   $("appShell").classList.remove("show");
   document.body.classList.remove("app-open");
+  $("loginScreen").classList.remove("show");
   $("lockscreen").classList.remove("hide");
-  $("chatMessages").innerHTML = "";
 });
 
-if (token) showApp();
+async function restoreSession() {
+  if (!token) return;
+
+  try {
+    const response = await api("/auth/me", {
+      headers: {Authorization: "Bearer " + token}
+    });
+    const data = await response.json().catch(() => ({}));
+
+    if (response.status === 401) {
+      token = "";
+      sessionStorage.removeItem("aureonn_session");
+      showLogin();
+      $("loginFeedback").textContent = "Sesi berakhir. Silakan login kembali.";
+      return;
+    }
+
+    if (!response.ok || !data.ok || !data.user) {
+      throw new Error("Validasi sesi gagal.");
+    }
+
+    showApp();
+  } catch (error) {
+    showLogin();
+    $("loginFeedback").textContent =
+      "Tidak dapat memvalidasi sesi. Periksa koneksi.";
+  }
+}
+
+restoreSession();
 </script>
 </body>
 </html>

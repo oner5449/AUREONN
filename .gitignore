@@ -1,0 +1,8 @@
+.vercel
+.env*
+
+# AUREONN local/private files
+.neon
+.aureonn-check.js
+*.backup
+*.backup-*
