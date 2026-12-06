@@ -251,7 +251,6 @@ function showPage(name) {
 async function api(path, options = {}) {
   const headers = {
     "Content-Type": "application/json",
-    "X-Pinggy-No-Screen": "1",
     ...(options.headers || {})
   };
   return fetch(API_BASE + path, {...options, headers});
