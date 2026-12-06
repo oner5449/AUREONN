@@ -33,11 +33,23 @@
     <h1>Welcome Back</h1>
     <p class="muted">Masuk untuk membuka universe AUREONN.</p>
     <form id="loginForm">
-      <label for="password">ACCESS PASSWORD</label>
+      <div id="nameGroup" style="display:none">
+        <label for="authName">NAMA PENGGUNA</label>
+        <input id="authName" type="text" autocomplete="name"
+          placeholder="Nama kamu" maxlength="60">
+      </div>
+      <label for="authEmail">EMAIL</label>
+      <input id="authEmail" type="email" autocomplete="email"
+        placeholder="nama@gmail.com" required>
+      <label for="password">PASSWORD AUREONN</label>
       <input id="password" type="password" autocomplete="current-password"
-        placeholder="Masukkan password akses" required>
-      <button class="primary-btn" id="loginBtn" type="submit">AUTHENTICATE</button>
+        placeholder="Minimal 10 karakter" minlength="10" maxlength="128" required>
+      <button class="primary-btn" id="loginBtn" type="submit">SIGN IN</button>
+      <p id="loginFeedback" role="alert" aria-live="polite"></p>
     </form>
+    <button type="button" id="authModeBtn" class="primary-btn" style="margin-top:12px">
+      Belum punya akun? Daftar
+    </button>
     <p class="feedback" id="loginFeedback" aria-live="polite"></p>
     <button class="text-btn" id="backBtn" type="button">Kembali</button>
   </div>
@@ -251,31 +263,54 @@ $("backBtn").addEventListener("click", () => {
   $("lockscreen").classList.remove("hide");
 });
 
+let authMode = "login";
+
+$("authModeBtn").addEventListener("click", () => {
+  authMode = authMode === "login" ? "register" : "login";
+  $("nameGroup").style.display = authMode === "register" ? "block" : "none";
+  $("authName").required = authMode === "register";
+  $("password").autocomplete = authMode === "register" ? "new-password" : "current-password";
+  $("loginBtn").textContent = authMode === "register" ? "CREATE ACCOUNT" : "SIGN IN";
+  $("authModeBtn").textContent = authMode === "register"
+    ? "Sudah punya akun? Masuk" : "Belum punya akun? Daftar";
+  $("loginFeedback").textContent = "";
+});
+
 $("loginForm").addEventListener("submit", async e => {
   e.preventDefault();
   const button = $("loginBtn");
   const feedback = $("loginFeedback");
+  const registering = authMode === "register";
   button.disabled = true;
-  button.textContent = "AUTHENTICATING...";
+  button.textContent = registering ? "CREATING ACCOUNT..." : "SIGNING IN...";
   feedback.textContent = "";
+
   try {
-    const response = await api("/auth/login", {
+    const payload = {
+      email: $("authEmail").value.trim(),
+      password: $("password").value
+    };
+    if (registering) payload.name = $("authName").value.trim();
+
+    const response = await api(registering ? "/auth/register" : "/auth/login", {
       method: "POST",
-      body: JSON.stringify({password: $("password").value})
+      body: JSON.stringify(payload)
     });
     const data = await response.json();
-    if (!response.ok || !data.token) throw new Error(data.error || "Login gagal.");
+    if (!response.ok || !data.token) {
+      throw new Error(data.error || (registering ? "Pendaftaran gagal." : "Login gagal."));
+    }
     token = data.token;
     sessionStorage.setItem("aureonn_session", token);
     $("password").value = "";
     showApp();
   } catch (error) {
     feedback.textContent = error.message === "Failed to fetch"
-      ? "Server tidak terjangkau. Periksa apakah server dan tunnel aktif."
+      ? "Server tidak terjangkau. Periksa server dan tunnel."
       : error.message;
   } finally {
     button.disabled = false;
-    button.textContent = "AUTHENTICATE";
+    button.textContent = authMode === "register" ? "CREATE ACCOUNT" : "SIGN IN";
   }
 });
 
